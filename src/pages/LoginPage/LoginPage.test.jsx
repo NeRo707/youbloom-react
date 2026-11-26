@@ -35,13 +35,16 @@ describe('LoginPage', () => {
     const user = userEvent.setup();
     renderLoginPage();
 
+    const input = screen.getByLabelText(/phone number/i);
     const submitBtn = screen.getByRole('button', { name: /log in/i });
+
+    await user.clear(input);
     await user.click(submitBtn);
 
     const error = screen.getByRole('alert');
     expect(error).toBeInTheDocument();
     expect(error).toHaveTextContent('Phone number is required.');
-    expect(screen.getByLabelText(/phone number/i)).toHaveAttribute('aria-invalid', 'true');
+    expect(input).toHaveAttribute('aria-invalid', 'true');
   });
 
   test('shows error (b) when submitting phone number with wrong format', async () => {
@@ -51,6 +54,7 @@ describe('LoginPage', () => {
     const input = screen.getByLabelText(/phone number/i);
     const submitBtn = screen.getByRole('button', { name: /log in/i });
 
+    await user.clear(input);
     await user.type(input, '0712345678');
     await user.click(submitBtn);
 
@@ -68,6 +72,7 @@ describe('LoginPage', () => {
     const input = screen.getByLabelText(/phone number/i);
     const submitBtn = screen.getByRole('button', { name: /log in/i });
 
+    await user.clear(input);
     await user.type(input, '+254700000000');
     await user.click(submitBtn);
 
@@ -82,10 +87,7 @@ describe('LoginPage', () => {
     const user = userEvent.setup();
     renderLoginPage();
 
-    const input = screen.getByLabelText(/phone number/i);
     const submitBtn = screen.getByRole('button', { name: /log in/i });
-
-    await user.type(input, '+254712345678');
     await user.click(submitBtn);
 
     await waitFor(() => {
